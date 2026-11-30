@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rCodex — 离开电脑，AI 开发继续。</title>
+    <meta name="description" content="任务在自己的电脑或服务器上持续运行，用 rCodex 手机 App 查看进度、处理审批、继续对话。连接自己的模型和研发环境，随时接管同一个任务。" />
+    <meta name="theme-color" content="#0c0e12" />
+    <meta property="og:title" content="rCodex — 离开电脑，AI 开发继续。" />
+    <meta property="og:description" content="电脑继续跑，手机随时接管。" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./assets/rcodex-logo-mark.svg" />
+    <link rel="apple-touch-icon" href="./assets/rcodex-logo.png" />
+    <link rel="stylesheet" href="./styles/base.css?v=15141f490a" />
+    <link rel="stylesheet" href="./styles/components.css?v=0fc1ce1188" />
+    <link rel="stylesheet" href="./styles/home.css?v=f43f162eb2" />
+    <script src="./app.js?v=755e6df20f" defer></script>
+  </head>
+  <body class="home-page">
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5" /></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7" /></symbol>
+      <symbol id="i-progress" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6m6 0 2 2 4-5" /></symbol>
+      <symbol id="i-approval" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Zm-4 9 3 3 5-6" /></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 14a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v7ZM7 8h10M7 12h7" /></symbol>
+      <symbol id="i-computer" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="13" rx="2" /><path d="M8 21h8m-4-5v5" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3" /><path d="M10 5h4m-3 14h2" /></symbol>
+    </svg>
+    <header class="site-header">
+      <div class="site-container site-header__inner">
+        <a class="brand" href="./index.html" aria-label="rCodex 官网首页">
+          <img src="./assets/rcodex-logo-mark.svg" alt="" width="32" height="32" />
+          <span>rCodex</span>
+        </a>
+        <nav class="desktop-nav" aria-label="主要导航">
+          <a href="./product.html">产品</a>
+          <a href="#cross-device">跨端</a>
+          <a href="./deploy/index.html">部署指南</a>
+          <div class="contact-menu" data-contact-menu>
+            <button class="contact-menu__trigger" type="button" aria-expanded="false" aria-controls="contact-home">交流群</button>
+            <div class="contact-menu__panel" id="contact-home" data-contact-panel hidden>
+              <strong>加入交流群</strong>
+              <span>咨询部署与使用问题</span>
+              <img src="./assets/wecom-contact.webp" alt="企业微信二维码" width="540" height="540" loading="lazy" />
+            </div>
+          </div>
+          <a href="https://dl.rcodex.org/rcodex/releases/latest.html">更新说明</a>
+          <a class="nav-action" href="#download">下载 rCodex</a>
+        </nav>
+        <a class="mobile-download" href="#download">下载 ↓</a>
+        <details class="mobile-menu">
+          <summary aria-label="打开导航菜单"><span class="menu-icon" aria-hidden="true"></span></summary>
+          <nav class="mobile-nav" aria-label="移动端导航">
+            <a href="./product.html">产品</a>
+            <a href="#cross-device">跨端</a>
+            <a href="./deploy/index.html">部署 Gateway</a>
+            <div class="contact-menu contact-menu--mobile" data-contact-menu>
+              <button class="contact-menu__trigger" type="button" aria-expanded="false" aria-controls="contact-home-mobile">交流群</button>
+              <div class="contact-menu__panel" id="contact-home-mobile" data-contact-panel hidden>
+                <strong>加入交流群</strong>
+                <span>咨询部署与使用问题</span>
+                <img src="./assets/wecom-contact.webp" alt="企业微信二维码" width="540" height="540" loading="lazy" />
+              </div>
+            </div>
+            <a href="#download">下载 rCodex</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="landing-hero" aria-labelledby="home-title">
+        <div class="site-container">
+          <p class="hero-kicker"><span class="connection-dot" aria-hidden="true"></span>你的电脑持续运行 · 手机随时接管</p>
+          <h1 id="home-title"><span>离开电脑，</span><span>AI 开发继续<span class="hero-period">。</span></span></h1>
+          <p class="hero-description">任务在你的电脑上持续运行。<br />用手机查看进度、处理审批，随时继续工作。</p>
+          <div class="button-row hero-actions">
+            <a class="button button--primary" data-platform-primary href="#download"><svg class="icon" aria-hidden="true"><use href="#i-download" /></svg><span data-platform-primary-label>下载 rCodex</span></a>
+            <a class="button button--ghost" href="./deploy/index.html"><svg class="icon" aria-hidden="true"><use href="#i-terminal" /></svg>部署 Gateway</a>
+          </div>
+          <p class="platform-note">Windows <span>·</span> macOS <span>·</span> Android <span>·</span> iOS</p>
+        </div>
+        <figure class="product-showcase">
+          <div class="showcase-stage">
+            <picture class="showcase-main">
+              <source media="(max-width: 720px)" srcset="./assets/mobile-product-demo-small.webp" width="480" height="1038" />
+              <source media="(max-width: 1100px)" srcset="./assets/console-product-demo-small.webp" width="960" height="574" />
+              <img src="./assets/console-product-demo.webp" alt="rCodex 演示任务的进度、文件变更与审批界面" width="1536" height="919" fetchpriority="high" decoding="async" />
+            </picture>
+            <picture class="showcase-companion"><img src="./assets/mobile-product-demo-small.webp" alt="手机 App 接管同一个演示任务并处理审批" width="480" height="1038" decoding="async" /></picture>
+          </div>
+          <figcaption><span class="connection-dot" aria-hidden="true"></span>同一个任务，在手边的设备上继续。<span class="demo-label">界面演示</span></figcaption>
+        </figure>
+      </section>
+
+      <section class="section-space" id="workflow" aria-labelledby="moments-title">
+        <div class="site-container">
+          <div class="landing-heading reveal"><p class="section-label">Stay in the loop</p><h2 id="moments-title">关键时刻，<br class="mobile-break" />你始终在场。</h2><p>让任务继续向前，让需要你的时刻更清楚。</p></div>
+          <div class="moments-grid">
+            <article class="moment reveal"><svg class="icon feature-icon" aria-hidden="true"><use href="#i-progress" /></svg><h3>看进度</h3><p>任务做到哪一步、调用了什么工具、修改了哪些文件，随时可见。</p><span class="moment-detail">执行过程，心中有数。</span></article>
+            <article class="moment reveal"><svg class="icon feature-icon" aria-hidden="true"><use href="#i-approval" /></svg><h3>做决定</h3><p>收到审批与权限请求，在手机上查看上下文，允许或拒绝。</p><span class="moment-detail">关键动作，由你掌控。</span></article>
+            <article class="moment reveal"><svg class="icon feature-icon" aria-hidden="true"><use href="#i-chat" /></svg><h3>接着聊</h3><p>想到新的要求，直接补充。运行中调整方向，完成后继续下一轮。</p><span class="moment-detail">灵感来了，接着推进。</span></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="handoff-section section-space" id="cross-device" aria-labelledby="handoff-title">
+        <div class="site-container handoff-layout">
+          <div class="handoff-copy reveal">
+            <p class="section-label">From desk to anywhere</p><h2 id="handoff-title">换个地方，<br />接着做。</h2>
+            <p>在电脑前发起任务，离开后用手机继续。同一条会话、同一份上下文，回到电脑也能接着处理。</p>
+            <ol class="handoff-steps">
+              <li><span>01</span><div><h3>让研发机继续工作</h3><p>任务在自己的电脑或服务器上运行。</p></div></li>
+              <li><span>02</span><div><h3>手机处理关键动作</h3><p>查看进度、响应审批、补充要求。</p></div></li>
+              <li><span>03</span><div><h3>回来继续同一项任务</h3><p>保留执行过程，直接查看结果与改动。</p></div></li>
+            </ol>
+            <a class="text-link" href="./product.html">了解完整工作方式</a>
+          </div>
+          <figure class="handoff-media reveal"><picture><source media="(max-width: 720px)" srcset="./assets/mobile-product-demo-small.webp" width="480" height="1038" /><img src="./assets/mobile-product-demo.webp" alt="rCodex App 的任务进度、审批请求与输入栏，内容为演示项目" width="720" height="1556" loading="lazy" decoding="async" /></picture><figcaption>rCodex App <span>·</span> 演示项目</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="ownership-section section-space" aria-labelledby="ownership-title">
+        <div class="site-container">
+          <div class="ownership-heading reveal"><div><p class="section-label">Your machine. Your workflow.</p><h2 id="ownership-title">运行在你<br class="mobile-break" />自己的环境里。</h2></div><p>连接现有代码、模型服务和开发工具。<br />让熟悉的研发环境，随时触手可及。</p></div>
+          <div class="connection-map reveal" aria-label="自有研发环境通过 Gateway 连接手机与浏览器">
+            <div class="connection-node"><svg class="icon" aria-hidden="true"><use href="#i-computer" /></svg><div><strong>你的研发机</strong><span>代码 · 依赖 · 工具链</span></div></div><span class="connection-line" aria-hidden="true"></span>
+            <div class="connection-node"><img src="./assets/rcodex-logo-mark.svg" alt="" width="36" height="36" loading="lazy" /><div><strong>Gateway</strong><span>连接 · 同步 · 授权</span></div></div><span class="connection-line" aria-hidden="true"></span>
+            <div class="connection-node"><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg><div><strong>手边的设备</strong><span>手机 · Desktop · 浏览器</span></div></div>
+          </div>
+          <div class="ownership-details">
+            <article class="reveal"><h3>使用现有工作区</h3><p>仓库、SDK 与构建工具继续留在自己的电脑或服务器，无需重建开发环境。</p></article>
+            <article class="reveal"><h3>连接自己的模型</h3><p>通过 Codex 登录态或 OpenAI-compatible 服务配置模型入口，自主选择适合任务的服务。</p></article>
+            <article class="reveal"><h3>管理执行边界</h3><p>在 Gateway 中设置允许目录、会话权限和审批，明确每项操作的边界。</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="start-section section-space" aria-labelledby="start-title">
+        <div class="site-container start-layout">
+          <div class="reveal"><p class="section-label">Make it yours</p><h2 id="start-title">从你的电脑，<br />开始连接。</h2><p class="start-description">安装 Gateway，连接 App。<br />下一项研发任务，就能随时接管。</p><a class="text-link" href="./deploy/index.html">查看完整部署指南</a></div>
+          <div class="setup-terminal reveal">
+            <div class="terminal-heading"><span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>安装 Gateway</span><span>npm</span></div>
+            <ol class="setup-steps">
+              <li><span class="setup-step-label">01 <span>安装</span></span><div class="command-block"><button class="copy-button" type="button" data-copy aria-label="复制安装命令" aria-live="polite">复制</button><pre><code>npm install -g @rcodex-lab/gateway</code></pre></div></li>
+              <li><span class="setup-step-label">02 <span>配置</span></span><div class="command-block"><button class="copy-button" type="button" data-copy aria-label="复制配置命令" aria-live="polite">复制</button><pre><code>rcodex-gateway setup</code></pre></div></li>
+              <li><span class="setup-step-label">03 <span>启动</span></span><div class="command-block"><button class="copy-button" type="button" data-copy aria-label="复制启动命令" aria-live="polite">复制</button><pre><code>rcodex-gateway start</code></pre></div></li>
+            </ol>
+            <p class="terminal-note"><span class="connection-dot" aria-hidden="true"></span>Node.js 22+ <span>·</span> Windows / macOS / Linux</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="download-section section-space" id="download" aria-labelledby="download-title">
+        <div class="site-container">
+          <div class="landing-heading reveal"><p class="section-label">Pick up where you left off</p><h2 id="download-title">选择手边的设备。</h2><p>电脑专注处理，手机随时接管。</p></div>
+          <div class="platform-downloads" data-platform-downloads>
+            <article class="platform-download reveal"><span class="platform-mark" aria-hidden="true">⊞</span><h3>Windows</h3><p>Windows 10 / 11 · x64</p><a class="download-link" href="https://dl.rcodex.org/rcodex/desktop/rCodex-windows-x64-setup.exe">下载 Windows 版 <span aria-hidden="true">↓</span></a></article>
+            <article class="platform-download reveal"><span class="platform-mark" aria-hidden="true">⌘</span><h3>macOS</h3><p>Apple Silicon · ARM64</p><a class="download-link" href="https://dl.rcodex.org/rcodex/desktop/rCodex-macos-arm64.dmg">下载 macOS 版 <span aria-hidden="true">↓</span></a><span class="download-note">已签名，尚未完成 Apple 公证。</span></article>
+            <article class="platform-download reveal"><svg class="icon platform-mark" aria-hidden="true"><use href="#i-phone" /></svg><h3>Android</h3><p>arm64 设备 · APK</p><a class="download-link" href="https://dl.rcodex.org/rcodex/rCodex-latest.apk">下载 Android APK <span aria-hidden="true">↓</span></a><details class="download-qr"><summary>扫码下载 <span aria-hidden="true">＋</span></summary><img src="./assets/qr-android-latest.svg" alt="Android 稳定下载入口二维码" width="164" height="164" loading="lazy" /></details></article>
+            <article class="platform-download reveal"><span class="platform-mark platform-mark--ios" aria-hidden="true">iOS</span><h3>iPhone / iPad</h3><p>iOS · IPA</p><a class="download-link" href="https://dl.rcodex.org/rcodex/rCodex-latest.ipa">获取 iOS IPA <span aria-hidden="true">↓</span></a><details class="download-qr"><summary>查看二维码 <span aria-hidden="true">＋</span></summary><img src="./assets/qr-ios-latest.svg" alt="iOS 稳定下载入口二维码" width="164" height="164" loading="lazy" /></details><span class="download-note">App Store / TestFlight 签名包，不能直接扫码安装。</span></article>
+          </div>
+          <p class="download-footnote">客户端连接你自己的 Gateway。首次使用，请先<a href="./deploy/index.html">完成部署</a>。</p>
+        </div>
+      </section>
+
+      <section class="questions-section section-space" aria-labelledby="questions-title">
+        <div class="site-container questions-layout">
+          <div class="reveal"><p class="section-label">A few things to know</p><h2 id="questions-title">你可能还想知道。</h2><p>开始之前，把关键问题说清楚。</p></div>
+          <div class="landing-faq">
+            <details><summary>离开电脑后，任务还会运行吗？</summary><p>只要运行 Gateway 和任务的电脑或服务器保持开机、服务正常，任务就能继续执行。电脑休眠或关机后无法继续运行。</p></details>
+            <details><summary>手机和电脑必须在同一个网络吗？</summary><p>手机需要能够访问你的 Gateway。可以使用同一局域网，或按自己的网络环境配置可信的远程访问方式。<a href="./deploy/index.html">查看部署指南</a>。</p></details>
+            <details><summary>需要上传整个代码仓库吗？</summary><p>rCodex 直接使用研发机上的工作区，无需迁移仓库。执行任务时，模型请求及上下文会发送给你配置的模型服务，请按需求选择服务与权限。</p></details>
+            <details><summary>可以使用自己的模型服务吗？</summary><p>可以。Gateway 支持 Codex 登录态与 OpenAI-compatible Provider。配置服务地址、密钥和模型列表后使用，具体能力以服务和模型支持为准。</p></details>
+            <details><summary>如何安装和使用 iOS 版本？</summary><p>下载区提供 App Store / TestFlight 签名 IPA 留档，不能直接扫码或拖到 iPhone 安装。TestFlight 安装需要有效邀请；真机直装需对应开发签名。获取帮助，请通过导航中的交流群联系。</p></details>
+          </div>
+        </div>
+      </section>
+      <section class="closing-section" aria-labelledby="closing-title"><div class="site-container reveal"><img src="./assets/rcodex-logo-mark.svg" alt="" width="44" height="44" loading="lazy" /><h2 id="closing-title">让下一项任务，<br />随时继续。</h2><div class="button-row"><a class="button button--primary" href="#download">下载 rCodex <span aria-hidden="true">↓</span></a><a class="button button--ghost" href="./deploy/index.html">查看部署指南 <span aria-hidden="true">↗</span></a></div></div></section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-container">
+        <div class="site-footer__grid">
+          <div class="site-footer__brand"><a class="brand" href="./index.html"><img src="./assets/rcodex-logo-mark.svg" alt="" width="32" height="32" /><span>rCodex</span></a><p>电脑继续跑，手机随时接管。</p></div>
+          <div><h2>产品</h2><div class="footer-links"><a href="./product.html">产品能力</a><a href="./assets/wecom-contact.webp">加入交流群</a><a href="#cross-device">跨端体验</a><a href="#download">下载 rCodex</a></div></div>
+          <div><h2>部署</h2><div class="footer-links"><a href="./deploy/index.html">部署总览</a><a href="./deploy/windows.html">Windows</a><a href="./deploy/macos.html">macOS</a><a href="./deploy/linux.html">Linux</a></div></div>
+          <div><h2>发布</h2><div class="footer-links"><a href="https://dl.rcodex.org/rcodex/releases/latest.html">App 更新说明</a><a href="https://dl.rcodex.org/rcodex/deploy.html">Gateway 升级说明</a></div></div>
+        </div>
+        <div class="site-footer__bottom"><span>rCodex · Your machine. Your workflow.</span><span>Windows · macOS · Android · iOS · Web</span></div>
+      </div>
+    </footer>
+  </body>
+</html>

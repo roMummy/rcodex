@@ -1,0 +1,31 @@
+<svg width="960" height="600" viewBox="0 0 960 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="600" rx="36" fill="#101210"/>
+  <rect x="72" y="174" width="232" height="252" rx="30" fill="#171A17" stroke="rgba(255,255,255,0.08)"/>
+  <text x="110" y="226" fill="#F6F1E8" font-family="'Noto Sans SC', sans-serif" font-size="28" font-weight="700">Android App</text>
+  <text x="110" y="270" fill="rgba(246,241,232,0.72)" font-family="'Noto Sans SC', sans-serif" font-size="18">会话列表</text>
+  <text x="110" y="300" fill="rgba(246,241,232,0.72)" font-family="'Noto Sans SC', sans-serif" font-size="18">聊天流</text>
+  <text x="110" y="330" fill="rgba(246,241,232,0.72)" font-family="'Noto Sans SC', sans-serif" font-size="18">审批与输入</text>
+  <text x="110" y="360" fill="rgba(246,241,232,0.72)" font-family="'Noto Sans SC', sans-serif" font-size="18">诊断与升级</text>
+  <rect x="364" y="126" width="232" height="348" rx="30" fill="#1C1F1C" stroke="rgba(255,255,255,0.08)"/>
+  <text x="402" y="180" fill="#F6F1E8" font-family="'Noto Sans SC', sans-serif" font-size="28" font-weight="700">Gateway</text>
+  <text x="402" y="224" fill="rgba(246,241,232,0.72)" font-family="'Noto Sans SC', sans-serif" font-size="18">认证</text>
+  <text x="402" y="254" fill="rgba(246,241,232,0.72)" font-family="'Noto Sans SC', sans-serif" font-size="18">会话托管</text>
+  <text x="402" y="284" fill="rgba(246,241,232,0.72)" font-family="'Noto Sans SC', sans-serif" font-size="18">协议桥接</text>
+  <text x="402" y="314" fill="rgba(246,241,232,0.72)" font-family="'Noto Sans SC', sans-serif" font-size="18">历史落盘</text>
+  <text x="402" y="344" fill="rgba(246,241,232,0.72)" font-family="'Noto Sans SC', sans-serif" font-size="18">白名单目录</text>
+  <text x="402" y="374" fill="rgba(246,241,232,0.72)" font-family="'Noto Sans SC', sans-serif" font-size="18">版本聚合</text>
+  <rect x="656" y="174" width="232" height="252" rx="30" fill="#171A17" stroke="rgba(255,255,255,0.08)"/>
+  <text x="694" y="226" fill="#F6F1E8" font-family="'Noto Sans SC', sans-serif" font-size="28" font-weight="700">Codex</text>
+  <text x="694" y="270" fill="rgba(246,241,232,0.72)" font-family="'Noto Sans SC', sans-serif" font-size="18">thread/start</text>
+  <text x="694" y="300" fill="rgba(246,241,232,0.72)" font-family="'Noto Sans SC', sans-serif" font-size="18">thread/resume</text>
+  <text x="694" y="330" fill="rgba(246,241,232,0.72)" font-family="'Noto Sans SC', sans-serif" font-size="18">turn/start</text>
+  <text x="694" y="360" fill="rgba(246,241,232,0.72)" font-family="'Noto Sans SC', sans-serif" font-size="18">interrupt / steer</text>
+  <path d="M304 300H364" stroke="#FF7A1A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M596 300H656" stroke="#98FFD2" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="334" cy="300" r="10" fill="#FF7A1A"/>
+  <circle cx="626" cy="300" r="10" fill="#98FFD2"/>
+  <text x="308" y="284" fill="#FFD3AB" font-family="'Space Grotesk', sans-serif" font-size="16">HTTP / WS</text>
+  <text x="606" y="284" fill="#B6FFE4" font-family="'Space Grotesk', sans-serif" font-size="16">JSON-RPC</text>
+  <rect x="120" y="78" width="720" height="56" rx="20" fill="#141614" stroke="rgba(255,255,255,0.06)"/>
+  <text x="164" y="114" fill="rgba(246,241,232,0.78)" font-family="'Noto Sans SC', sans-serif" font-size="20">移动端负责阅读和操作，Gateway 负责聚合和边界，真正执行仍在 Codex 与主机工作区上发生。</text>
+</svg>

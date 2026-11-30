@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rCodex 产品能力 | 自托管 AI 研发控制面</title>
+    <meta name="description" content="了解 rCodex 如何连接 OpenAI-compatible 模型服务与自有服务器，在私有研发环境中持续执行任务，并通过 Desktop、App 和 Gateway Console 跨端接管。" />
+    <meta name="theme-color" content="#090c0b" />
+    <link rel="icon" type="image/svg+xml" href="./assets/rcodex-logo-mark.svg" />
+    <link rel="apple-touch-icon" href="./assets/rcodex-logo.png" />
+    <link rel="stylesheet" href="./styles/base.css?v=15141f490a" />
+    <link rel="stylesheet" href="./styles/components.css?v=0fc1ce1188" />
+    <link rel="stylesheet" href="./styles/marketing.css?v=fc592eb880" />
+    <script src="./app.js?v=755e6df20f" defer></script>
+  </head>
+  <body class="marketing-page">
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+    <header class="site-header">
+      <div class="site-container site-header__inner">
+        <a class="brand" href="./index.html" aria-label="rCodex 官网首页"><img src="./assets/rcodex-logo-mark.svg" alt="" width="32" height="32" /><span>rCodex</span></a>
+        <nav class="desktop-nav" aria-label="主要导航">
+          <a href="./product.html" aria-current="page">产品</a><a href="./index.html#cross-device">跨端</a><a href="./deploy/index.html">部署</a>
+          <div class="contact-menu" data-contact-menu><button class="contact-menu__trigger" type="button" aria-expanded="false" aria-controls="contact-product">交流群</button><div class="contact-menu__panel" id="contact-product" data-contact-panel hidden><strong>加入交流群</strong><span>咨询部署与使用问题</span><img src="./assets/wecom-contact.webp" alt="企业微信二维码" width="540" height="540" loading="lazy" /></div></div>
+          <a class="nav-action" href="./index.html#download">下载 rCodex</a>
+        </nav>
+        <details class="mobile-menu">
+          <summary aria-label="打开导航菜单"><span class="menu-icon" aria-hidden="true"></span></summary>
+          <nav class="mobile-nav" aria-label="移动端导航"><a href="./product.html" aria-current="page">产品</a><a href="./index.html#cross-device">跨端</a><a href="./deploy/index.html">部署 Gateway</a><div class="contact-menu contact-menu--mobile" data-contact-menu><button class="contact-menu__trigger" type="button" aria-expanded="false" aria-controls="contact-product-mobile">交流群</button><div class="contact-menu__panel" id="contact-product-mobile" data-contact-panel hidden><strong>加入交流群</strong><span>咨询部署与使用问题</span><img src="./assets/wecom-contact.webp" alt="企业微信二维码" width="540" height="540" loading="lazy" /></div></div><a href="./index.html#download">下载 rCodex</a></nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="product-hero" aria-labelledby="product-title">
+        <div class="site-container">
+          <div class="product-hero__copy reveal">
+            <p class="eyebrow">Self-hosted by design</p>
+            <h1 id="product-title">部署在你自己环境里的 AI 研发控制面。</h1>
+            <p>rCodex 连接 OpenAI-compatible 模型服务、现有工作区和真实工具链。任务在自己的电脑或服务器上持续运行，再通过 Desktop、App 和 Gateway Console 随时接管。</p>
+            <div class="button-row"><a class="button button--primary" href="./index.html#download">选择客户端</a><a class="button button--ghost" href="./deploy/index.html">私有部署 Gateway</a></div>
+          </div>
+          <div class="product-stage" aria-label="rCodex Desktop 与移动 App 跨端工作界面">
+            <picture class="product-stage__desktop reveal"><source media="(max-width: 720px)" srcset="./assets/console-product-demo-small.webp" /><img src="./assets/console-product-demo.webp" alt="rCodex Desktop 与 Gateway Console 会话工作台" width="1536" height="919" /></picture>
+            <picture class="product-stage__phone reveal"><source media="(max-width: 720px)" srcset="./assets/mobile-product-demo-small.webp" /><img src="./assets/mobile-product-demo.webp" alt="rCodex App 任务会话" width="720" height="1556" /></picture>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-band section-band--soft" aria-labelledby="capabilities-title">
+        <div class="site-container">
+          <div class="section-heading reveal"><p class="eyebrow">Why rCodex</p><h2 id="capabilities-title">模型、环境和任务控制权，都留在自己手里。</h2><p>rCodex 不要求迁移仓库或重建云端开发环境，而是在现有研发机上增加一层可管理、可跨端接管的 AI 工作流。</p></div>
+          <div class="feature-rows">
+            <article class="feature-row reveal"><span>Provider</span><h3>模型入口由你配置</h3><p>在 Gateway 中管理 Base URL、API Key 和模型列表，使用官方 Codex 登录态或兼容 OpenAI API 协议的模型服务，不把研发工作流锁定在单一模型账户中。</p></article>
+            <article class="feature-row reveal"><span>Environment</span><h3>直接使用真实研发环境</h3><p>代码、依赖、SDK、Docker、签名环境和命令行工具继续留在自己的电脑、NAS、云服务器或研发主机上，无需迁移仓库和重新搭建工具链。</p></article>
+            <article class="feature-row reveal"><span>Control</span><h3>任务离开电脑仍可继续</h3><p>Desktop、App 和浏览器共享同一套会话与状态。运行中可以补充要求，等待审批时可以立即处理，完成后可以继续下一轮。</p></article>
+            <article class="feature-row reveal"><span>Timeline</span><h3>长任务有完整执行脉络</h3><p>计划、命令、工具调用、子 Agent、文件变化和阶段结果归入处理过程，最终回答与完成状态一致收敛。</p></article>
+            <article class="feature-row reveal"><span>Security</span><h3>权限边界可以管理</h3><p>允许目录、会话权限、命令审批和后续轮次授权由自己的 Gateway 控制。客户端获得完成产品动作所需的能力，而不是整台机器的无限权限。</p></article>
+            <article class="feature-row reveal"><span>Automation</span><h3>让 LLM 和 Skill 按计划工作</h3><p>定时任务可以调用 LLM、Skill 或明确脚本，并把运行记录、摘要和完整结果归回来源会话，适合新闻整理、巡检和周期性研发工作。</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="story-stack" aria-label="rCodex 产品界面">
+        <article class="site-container story-row">
+          <div class="story-row__copy reveal"><p class="eyebrow">Provider freedom</p><h2>接入你实际使用的模型服务。</h2><p>OpenAI-compatible Provider 支持配置服务地址、密钥和模型列表。模型、推理强度、速度与会话权限可以在后续轮次前调整，具体组合以服务返回和模型能力为准。</p><div class="model-lineup" aria-label="兼容 Provider 示例"><span>OpenAI</span><span>DeepSeek</span><span>Gemini</span><span>GLM</span></div></div>
+          <figure class="story-row__media story-row__media--desktop reveal"><img src="./assets/console-product-demo.webp" alt="rCodex Gateway Console 的会话工作台" width="1536" height="919" loading="lazy" /><figcaption class="story-row__media-label">Console · 会话、模型与授权</figcaption></figure>
+        </article>
+        <article class="site-container story-row story-row--reverse">
+          <div class="story-row__copy reveal"><p class="eyebrow">One task, every surface</p><h2>桌面集中处理，手机接管关键动作。</h2><p>Gateway Console 负责会话、工作区、模型、扩展、定时任务、授权和运行状态；App 聚焦审批、追问、文件与通知；Desktop 提供完整客户端入口。</p><ul class="story-points"><li><strong>Console</strong><span>全局管理与高密度任务流水</span></li><li><strong>App</strong><span>审批、追问、文件和通知</span></li><li><strong>Desktop</strong><span>完整客户端体验与空间切换</span></li></ul></div>
+          <figure class="story-row__media story-row__media--mobile reveal"><img src="./assets/mobile-product-demo.webp" alt="rCodex App 模型栏、权限与上下文显示" width="720" height="1556" loading="lazy" /><figcaption class="story-row__media-label">App · 模型、权限与上下文</figcaption></figure>
+        </article>
+      </section>
+
+      <section class="section-band section-band--dark product-comparison" aria-labelledby="comparison-title">
+        <div class="site-container">
+          <div class="section-heading reveal"><p class="eyebrow">Choose by environment</p><h2 id="comparison-title">rCodex 与官方 ChatGPT App，解决的是不同的控制问题。</h2><p>官方 ChatGPT App 已支持 Codex、Computer Use、MCP、云任务和定时任务。rCodex 的差异不是“功能更多”，而是模型入口、执行环境和 Gateway 控制权由用户管理。</p></div>
+          <div class="comparison-grid reveal" role="list" aria-label="rCodex 与官方 ChatGPT App 适用场景对比">
+            <div class="comparison-grid__header" aria-hidden="true"><span>对比维度</span><strong>rCodex</strong><strong>官方 ChatGPT App</strong></div>
+            <article class="comparison-row" role="listitem"><span>核心定位</span><div class="comparison-cell" data-product="rCodex">部署在自有环境中的 AI 研发控制面。</div><div class="comparison-cell" data-product="官方 ChatGPT App">OpenAI 官方模型、工具和工作流的统一智能入口。</div></article>
+            <article class="comparison-row" role="listitem"><span>模型入口</span><div class="comparison-cell" data-product="rCodex">支持 Codex 登录态和 OpenAI-compatible Provider，由用户配置服务地址、密钥与模型。</div><div class="comparison-cell" data-product="官方 ChatGPT App">围绕 ChatGPT 账户和 OpenAI 官方模型体系提供一致体验。</div></article>
+            <article class="comparison-row" role="listitem"><span>执行环境</span><div class="comparison-cell" data-product="rCodex">直接使用现有电脑、自有服务器、仓库、依赖和构建工具链。</div><div class="comparison-cell" data-product="官方 ChatGPT App">可使用本地桌面能力，也可把 Codex 任务委派到 OpenAI 管理的云环境。</div></article>
+            <article class="comparison-row" role="listitem"><span>控制边界</span><div class="comparison-cell" data-product="rCodex">允许目录、会话权限、审批、Provider 和运行状态由自己的 Gateway 管理。</div><div class="comparison-cell" data-product="官方 ChatGPT App">由 OpenAI 产品、账户和企业控制体系统一管理。</div></article>
+            <article class="comparison-row" role="listitem"><span>更适合</span><div class="comparison-cell" data-product="rCodex">私有部署、多模型 API、自有研发机和需要跨端接管的长任务。</div><div class="comparison-cell" data-product="官方 ChatGPT App">希望开箱即用地使用 OpenAI 官方模型、Computer Use 和云任务的用户。</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-band section-band--soft" aria-labelledby="schedule-title">
+        <div class="site-container">
+          <div class="section-heading reveal"><p class="eyebrow">Scheduled intelligence</p><h2 id="schedule-title">定时任务不只运行脚本，也能调用 LLM 和 Skill。</h2><p>在发起任务的会话中确认计划，到时间后完成查询、整理或研发工作。完整结果留在会话中，当前可通过微信 iLink 接收适合移动阅读的通知摘要。</p></div>
+          <div class="schedule-flow reveal" aria-label="rCodex 定时任务执行流程">
+            <article class="schedule-flow__step"><span>01 / CREATE</span><h3>自然语言创建</h3><p>让 LLM 生成草稿，再确认时间、时区、任务内容和通知渠道。</p></article>
+            <article class="schedule-flow__step"><span>02 / RUN</span><h3>受控执行</h3><p>到点后调用 LLM、Skill 或明确脚本，不为每次运行堆积普通会话。</p></article>
+            <article class="schedule-flow__step"><span>03 / RECORD</span><h3>结果归档</h3><p>运行状态、摘要与完整结果落回来源会话，后台保留可管理的任务记录。</p></article>
+            <article class="schedule-flow__step"><span>04 / PUSH</span><h3>微信通知</h3><p>当前已接入微信 iLink，通知架构可以继续扩展更多推送通道。</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-band section-band--paper" aria-labelledby="private-title">
+        <div class="site-container">
+          <div class="section-heading reveal"><p class="eyebrow">Private by architecture</p><h2 id="private-title">私有部署，不等于把整台机器交给客户端。</h2><p>Gateway 安装在自有服务器或研发机上，客户端只通过它暴露的受控能力工作。空间访问由允许目录、会话权限和审批共同限制。</p></div>
+          <div class="boundary-map reveal">
+            <div class="boundary-map__node"><span>Local host</span><div><h3>不会迁移</h3><p>代码、Codex 登录态、工具链、密钥和开发环境保留在本机。</p></div></div>
+            <div class="boundary-map__node"><span>Gateway</span><div><h3>可以管理</h3><p>会话、模型、允许目录、审批、通知渠道和定时任务集中管理。</p></div></div>
+            <div class="boundary-map__node"><span>Client</span><div><h3>按需操作</h3><p>客户端获取完成当前产品动作所需的最小数据和权限。</p></div></div>
+          </div>
+          <div class="button-row"><a class="button button--primary" href="./deploy/index.html">部署自己的 Gateway</a><a class="button button--ghost" href="./index.html#download">选择客户端</a></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-container">
+        <div class="site-footer__grid">
+          <div class="site-footer__brand"><a class="brand" href="./index.html"><img src="./assets/rcodex-logo-mark.svg" alt="" width="32" height="32" /><span>rCodex</span></a><p>把自己的模型服务和研发环境，连接成可跨端接管的 AI 工作流。</p></div>
+          <div><h2>产品</h2><div class="footer-links"><a href="./product.html">产品能力</a><a href="./index.html#cross-device">跨端体验</a><a href="./index.html#download">下载 rCodex</a></div></div>
+          <div><h2>部署</h2><div class="footer-links"><a href="./deploy/index.html">部署总览</a><a href="./deploy/windows.html">Windows</a><a href="./deploy/macos.html">macOS</a><a href="./deploy/linux.html">Linux</a></div></div>
+          <div><h2>发布</h2><div class="footer-links"><a href="https://dl.rcodex.org/rcodex/releases/latest.html">App 更新说明</a><a href="https://dl.rcodex.org/rcodex/deploy.html">Gateway 升级说明</a></div></div>
+        </div>
+        <div class="site-footer__bottom"><span>rCodex · Self-hosted AI development control plane</span><span>Private Gateway · Controlled access</span></div>
+      </div>
+    </footer>
+  </body>
+</html>

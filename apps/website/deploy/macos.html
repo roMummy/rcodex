@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>macOS 部署 rCodex Gateway</title>
+    <meta name="description" content="在 macOS 上通过 npm 安装 rCodex Gateway，配置 LaunchAgent、工作区路径和 App 连接。" />
+    <meta name="theme-color" content="#0c0e12" />
+    <link rel="icon" type="image/svg+xml" href="../assets/rcodex-logo-mark.svg" />
+    <link rel="apple-touch-icon" href="../assets/rcodex-logo.png" />
+    <link rel="stylesheet" href="../styles/base.css?v=15141f490a" />
+    <link rel="stylesheet" href="../styles/components.css?v=0fc1ce1188" />
+    <link rel="stylesheet" href="../styles/docs.css?v=3c148fc679" />
+    <script src="../app.js?v=755e6df20f" defer></script>
+  </head>
+  <body class="doc-page">
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header class="site-header">
+      <div class="site-container site-header__inner">
+        <a class="brand" href="../index.html" aria-label="rCodex 官网首页"><img src="../assets/rcodex-logo-mark.svg" alt="" width="34" height="34" /><span>rCodex</span></a>
+        <nav class="desktop-nav" aria-label="主要导航"><a href="../product.html">产品</a><a href="../index.html#cross-device">跨端</a><a href="./index.html" aria-current="page">部署</a><div class="contact-menu" data-contact-menu><button class="contact-menu__trigger" type="button" aria-expanded="false" aria-controls="contact-macos">交流群</button><div class="contact-menu__panel" id="contact-macos" data-contact-panel hidden><strong>加入交流群</strong><span>咨询部署与使用问题</span><img src="../assets/wecom-contact.webp" alt="企业微信二维码" width="540" height="540" loading="lazy" /></div></div><a class="nav-action" href="../index.html#download">下载 rCodex</a></nav>
+        <details class="mobile-menu"><summary aria-label="打开导航菜单"><span class="menu-icon" aria-hidden="true"></span></summary><nav class="mobile-nav" aria-label="移动端导航"><a href="../product.html">产品</a><a href="../index.html#cross-device">跨端</a><a href="./index.html" aria-current="page">部署 Gateway</a><div class="contact-menu contact-menu--mobile" data-contact-menu><button class="contact-menu__trigger" type="button" aria-expanded="false" aria-controls="contact-macos-mobile">交流群</button><div class="contact-menu__panel" id="contact-macos-mobile" data-contact-panel hidden><strong>加入交流群</strong><span>咨询部署与使用问题</span><img src="../assets/wecom-contact.webp" alt="企业微信二维码" width="540" height="540" loading="lazy" /></div></div><a href="../index.html#download">下载 rCodex</a></nav></details>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="doc-hero">
+        <div class="doc-container doc-hero__inner">
+          <div class="doc-hero__copy reveal"><p class="eyebrow">macOS guide</p><h1>在 macOS 上部署</h1><p>Gateway 通过 npm 安装，并使用当前用户的 LaunchAgent 常驻。Codex CLI、Xcode、签名环境和工作区都继续留在 Mac 上。</p><div class="platform-switch" aria-label="选择系统指南"><a href="./index.html">部署总览</a><a href="./windows.html">Windows</a><a href="./macos.html" aria-current="page">macOS</a><a href="./linux.html">Linux</a></div></div>
+          <div class="doc-hero__meta reveal"><span>推荐终端</span><strong>Terminal 或 iTerm</strong><span>后台运行</span><strong>当前用户 LaunchAgent</strong><span>默认端口</span><strong>8787</strong></div>
+        </div>
+      </section>
+
+      <div class="doc-container docs-shell">
+        <div class="docs-layout">
+          <nav class="doc-toc" aria-label="本页目录"><strong>本页目录</strong><a href="#prepare">环境检查</a><a href="#install">安装</a><a href="#config">配置</a><a href="#service">后台服务</a><a href="#connect">连接手机</a><a href="#faq">故障排查</a></nav>
+          <div class="doc-content">
+            <section class="doc-section reveal" id="prepare">
+              <div class="doc-section__heading"><p class="eyebrow">01 / Prepare</p><h2>检查 macOS 环境。</h2><p>所有命令使用准备长期运行 Gateway 的 macOS 用户执行。</p></div>
+              <div class="command-block"><button class="copy-button" type="button" data-copy>复制</button><pre><code>node --version
+npm --version
+codex --version
+which codex</code></pre></div>
+              <ul class="doc-list"><li>Node.js 需要 22 或更高版本。</li><li>Codex CLI 已在当前用户下登录。</li><li>手机与 Mac 网络互通。</li><li>已经确定允许访问的项目目录。</li></ul>
+            </section>
+
+            <section class="doc-section reveal" id="install">
+              <div class="doc-section__heading"><p class="eyebrow">02 / Install</p><h2>一条命令安装并启动 Gateway。</h2><p>脚本会自动准备用户目录 Node.js 22、npm、Gateway 配置和 LaunchAgent。</p></div>
+              <div class="doc-steps">
+                <article class="doc-step"><span class="doc-step__number">1</span><div class="doc-step__body"><h3>执行安装脚本</h3><div class="command-block"><button class="copy-button" type="button" data-copy>复制</button><pre><code>curl -fsSL https://dl.rcodex.org/rcodex/install.sh | sh</code></pre></div><p>安装到当前用户目录，不需要 Homebrew 或 sudo；脚本按 7 个阶段显示安装、配置和后台服务启动结果，完成后给出随机管理员账号和密码，已有配置和数据保持不变。</p></div></article>
+                <article class="doc-step"><span class="doc-step__number">2</span><div class="doc-step__body"><h3>重新打开终端</h3><p>首次安装后如果当前 Shell 还找不到命令，打开一个新终端再检查服务。</p><div class="command-block"><button class="copy-button" type="button" data-copy>复制</button><pre><code>rcodex-gateway service status</code></pre></div></div></article>
+              </div>
+            </section>
+
+            <section class="doc-section reveal" id="config">
+              <div class="doc-section__heading"><p class="eyebrow">03 / Configure</p><h2>确认关键配置。</h2><p>默认配置位于当前用户的 rCodex 目录。下面展示常见的工作区与端口设置。</p></div>
+              <div class="command-block"><button class="copy-button" type="button" data-copy>复制</button><pre><code>GATEWAY_HOST=0.0.0.0
+GATEWAY_PORT=8787
+GATEWAY_ALLOWED_PATHS=/Users/你的用户名/Projects
+GATEWAY_DATA_DIR=/Users/你的用户名/.rcodex/gateway/data
+CODEX_COMMAND=codex</code></pre></div>
+              <div class="doc-grid"><article class="doc-card"><h3>Homebrew 与 PATH</h3><p>如果 LaunchAgent 找不到 Node.js 或 Codex，请确保配置使用可解析的绝对路径，尤其是 Apple Silicon 的 `/opt/homebrew/bin`。</p></article><article class="doc-card"><h3>原生开发工具</h3><p>npm 原生运行可以继续使用 Mac 上已经安装的 Xcode、CocoaPods、签名证书和其他命令行工具。</p></article></div>
+            </section>
+
+            <section class="doc-section reveal" id="service">
+              <div class="doc-section__heading"><p class="eyebrow">04 / Service</p><h2>安装当前用户 LaunchAgent。</h2><p>Gateway 随用户登录启动，并继续使用该用户的 Codex 配置与工作区权限。</p></div>
+              <div class="command-block"><button class="copy-button" type="button" data-copy>复制</button><pre><code>rcodex-gateway service install
+rcodex-gateway service start
+rcodex-gateway service status</code></pre></div>
+              <h3>常用服务命令</h3>
+              <div class="command-block"><button class="copy-button" type="button" data-copy>复制</button><pre><code>rcodex-gateway service restart
+rcodex-gateway service stop
+rcodex-gateway service uninstall</code></pre></div>
+              <div class="callout"><strong>前台调试</strong><p>需要查看即时日志时可以运行 `rcodex-gateway start`。关闭终端会停止前台进程，日常使用仍建议安装 LaunchAgent。</p></div>
+            </section>
+
+            <section class="doc-section reveal" id="connect">
+              <div class="doc-section__heading"><p class="eyebrow">05 / Connect</p><h2>让手机访问 Gateway。</h2></div>
+              <div class="doc-steps">
+                <article class="doc-step"><span class="doc-step__number">1</span><div class="doc-step__body"><h3>查看局域网地址</h3><p>Wi-Fi 通常使用 `en0`，其他网络接口可能不同。</p><div class="command-block"><button class="copy-button" type="button" data-copy>复制</button><pre><code>ipconfig getifaddr en0</code></pre></div></div></article>
+                <article class="doc-step"><span class="doc-step__number">2</span><div class="doc-step__body"><h3>确认本机可以访问</h3><div class="command-block"><button class="copy-button" type="button" data-copy>复制</button><pre><code>curl http://127.0.0.1:8787/health</code></pre></div></div></article>
+                <article class="doc-step"><span class="doc-step__number">3</span><div class="doc-step__body"><h3>在 App 登录</h3><p>使用 Gateway Console 二维码，或手动填写地址。</p><code class="inline-code">http://Mac局域网IP:8787</code></div></article>
+              </div>
+            </section>
+
+            <section class="doc-section reveal" id="faq">
+              <div class="doc-section__heading"><p class="eyebrow">06 / Troubleshooting</p><h2>macOS 常见问题。</h2></div>
+              <div class="faq-list">
+                <article class="faq-item"><h3>终端可用，但 LaunchAgent 找不到命令</h3><p>LaunchAgent 不一定继承交互式 Shell 的 PATH。将 Node.js 或 Codex 的绝对路径写入配置，并重启服务。</p></article>
+                <article class="faq-item"><h3>App 能登录但看不到目录</h3><p>检查 `GATEWAY_ALLOWED_PATHS` 是否包含目标目录，并确认 macOS 隐私权限没有阻止当前进程访问。</p></article>
+                <article class="faq-item"><h3>手机无法访问 Mac</h3><p>确认两台设备在可互访网络中，使用正确的局域网 IP，并检查 macOS 防火墙是否允许 Node.js 接收连接。</p></article>
+                <article class="faq-item"><h3>如何升级</h3><p>执行 `rcodex-gateway service update`，命令会更新当前 npm 安装目录并刷新、重启和检查 LaunchAgent。</p></article>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer"><div class="site-container"><div class="site-footer__grid"><div class="site-footer__brand"><a class="brand" href="../index.html"><img src="../assets/rcodex-logo-mark.svg" alt="" width="34" height="34" /><span>rCodex</span></a><p>macOS 上使用当前用户 LaunchAgent 保持 Gateway 常驻。</p></div><div><h2>产品</h2><div class="footer-links"><a href="../product.html">产品能力</a><a href="../index.html#workflow">工作方式</a><a href="../index.html#download">下载 App</a></div></div><div><h2>部署</h2><div class="footer-links"><a href="./index.html">部署总览</a><a href="./windows.html">Windows</a><a href="./macos.html">macOS</a><a href="./linux.html">Linux</a></div></div><div><h2>发布</h2><div class="footer-links"><a href="https://dl.rcodex.org/rcodex/releases/latest.html">App 更新说明</a><a href="https://dl.rcodex.org/rcodex/deploy.html">Gateway 升级说明</a></div></div></div><div class="site-footer__bottom"><span>rCodex Gateway for macOS</span><span>npm · LaunchAgent · Node.js 22+</span></div></div></footer>
+  </body>
+</html>

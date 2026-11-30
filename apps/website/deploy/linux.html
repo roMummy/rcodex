@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Linux 部署 rCodex Gateway</title>
+    <meta name="description" content="在 Ubuntu 与常见 Linux 发行版上通过 npm 安装 rCodex Gateway，配置 user-level systemd、linger、防火墙和 App 连接。" />
+    <meta name="theme-color" content="#0c0e12" />
+    <link rel="icon" type="image/svg+xml" href="../assets/rcodex-logo-mark.svg" />
+    <link rel="apple-touch-icon" href="../assets/rcodex-logo.png" />
+    <link rel="stylesheet" href="../styles/base.css?v=15141f490a" />
+    <link rel="stylesheet" href="../styles/components.css?v=0fc1ce1188" />
+    <link rel="stylesheet" href="../styles/docs.css?v=3c148fc679" />
+    <script src="../app.js?v=755e6df20f" defer></script>
+  </head>
+  <body class="doc-page">
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header class="site-header">
+      <div class="site-container site-header__inner">
+        <a class="brand" href="../index.html" aria-label="rCodex 官网首页"><img src="../assets/rcodex-logo-mark.svg" alt="" width="34" height="34" /><span>rCodex</span></a>
+        <nav class="desktop-nav" aria-label="主要导航"><a href="../product.html">产品</a><a href="../index.html#cross-device">跨端</a><a href="./index.html" aria-current="page">部署</a><div class="contact-menu" data-contact-menu><button class="contact-menu__trigger" type="button" aria-expanded="false" aria-controls="contact-linux">交流群</button><div class="contact-menu__panel" id="contact-linux" data-contact-panel hidden><strong>加入交流群</strong><span>咨询部署与使用问题</span><img src="../assets/wecom-contact.webp" alt="企业微信二维码" width="540" height="540" loading="lazy" /></div></div><a class="nav-action" href="../index.html#download">下载 rCodex</a></nav>
+        <details class="mobile-menu"><summary aria-label="打开导航菜单"><span class="menu-icon" aria-hidden="true"></span></summary><nav class="mobile-nav" aria-label="移动端导航"><a href="../product.html">产品</a><a href="../index.html#cross-device">跨端</a><a href="./index.html" aria-current="page">部署 Gateway</a><div class="contact-menu contact-menu--mobile" data-contact-menu><button class="contact-menu__trigger" type="button" aria-expanded="false" aria-controls="contact-linux-mobile">交流群</button><div class="contact-menu__panel" id="contact-linux-mobile" data-contact-panel hidden><strong>加入交流群</strong><span>咨询部署与使用问题</span><img src="../assets/wecom-contact.webp" alt="企业微信二维码" width="540" height="540" loading="lazy" /></div></div><a href="../index.html#download">下载 rCodex</a></nav></details>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="doc-hero">
+        <div class="doc-container doc-hero__inner">
+          <div class="doc-hero__copy reveal"><p class="eyebrow">Linux guide</p><h1>在 Linux 上部署</h1><p>Gateway 通过 npm 安装，并使用当前用户的 systemd 服务常驻。适合 Ubuntu 工作站、个人开发主机和持续在线的个人服务器。</p><div class="platform-switch" aria-label="选择系统指南"><a href="./index.html">部署总览</a><a href="./windows.html">Windows</a><a href="./macos.html">macOS</a><a href="./linux.html" aria-current="page">Linux</a></div></div>
+          <div class="doc-hero__meta reveal"><span>推荐终端</span><strong>Bash 或 Zsh</strong><span>后台运行</span><strong>user-level systemd</strong><span>默认端口</span><strong>8787</strong></div>
+        </div>
+      </section>
+
+      <div class="doc-container docs-shell">
+        <div class="docs-layout">
+          <nav class="doc-toc" aria-label="本页目录"><strong>本页目录</strong><a href="#prepare">环境检查</a><a href="#install">安装</a><a href="#config">配置</a><a href="#service">后台服务</a><a href="#connect">连接手机</a><a href="#faq">故障排查</a></nav>
+          <div class="doc-content">
+            <section class="doc-section reveal" id="prepare">
+              <div class="doc-section__heading"><p class="eyebrow">01 / Prepare</p><h2>检查 Linux 环境。</h2><p>所有命令使用准备长期运行 Gateway 的普通用户执行，不要切换到 root 安装后再由其他用户启动。</p></div>
+              <div class="command-block"><button class="copy-button" type="button" data-copy>复制</button><pre><code>node --version
+npm --version
+codex --version
+systemctl --user --version</code></pre></div>
+              <ul class="doc-list"><li>Node.js 需要 22 或更高版本；脚本自动安装官方 Node.js 时要求 glibc 2.28 及以上。</li><li>Codex CLI 已在当前用户下登录。</li><li>当前用户可以正常执行 `systemctl --user`。</li><li>手机或公网入口能够访问这台 Linux 主机。</li><li>已经确定允许访问的项目目录。</li></ul>
+            </section>
+
+            <section class="doc-section reveal" id="install">
+              <div class="doc-section__heading"><p class="eyebrow">02 / Install</p><h2>一条命令安装并启动 Gateway。</h2><p>脚本会自动准备用户目录 Node.js 22、npm、Gateway 配置和 systemd 用户服务。</p></div>
+              <div class="doc-steps">
+                <article class="doc-step"><span class="doc-step__number">1</span><div class="doc-step__body"><h3>执行安装脚本</h3><div class="command-block"><button class="copy-button" type="button" data-copy>复制</button><pre><code>curl -fsSL https://dl.rcodex.org/rcodex/install.sh | sh</code></pre></div><p>全程使用当前普通用户，不需要 sudo；脚本按 7 个阶段完成安装和启动，完成后显示随机管理员账号和密码，异常时直接显示 systemd 状态与最近日志；重复执行不会覆盖已有 Gateway 配置和数据。</p></div></article>
+                <article class="doc-step"><span class="doc-step__number">2</span><div class="doc-step__body"><h3>重新打开终端</h3><p>首次安装后如果当前 Shell 还找不到命令，重新登录或打开一个新终端。</p><div class="command-block"><button class="copy-button" type="button" data-copy>复制</button><pre><code>rcodex-gateway service status</code></pre></div></div></article>
+              </div>
+            </section>
+
+            <section class="doc-section reveal" id="config">
+              <div class="doc-section__heading"><p class="eyebrow">03 / Configure</p><h2>确认关键配置。</h2><p>下面展示个人 Linux 主机常用的工作区与端口设置。</p></div>
+              <div class="command-block"><button class="copy-button" type="button" data-copy>复制</button><pre><code>GATEWAY_HOST=0.0.0.0
+GATEWAY_PORT=8787
+GATEWAY_ALLOWED_PATHS=/home/你的用户名/projects
+GATEWAY_DATA_DIR=/home/你的用户名/.rcodex/gateway/data
+CODEX_COMMAND=codex</code></pre></div>
+              <div class="doc-grid"><article class="doc-card"><h3>Shell 可用，服务不可用</h3><p>systemd 用户服务不会完整继承交互式 Shell 环境。必要时把 `CODEX_COMMAND` 写成 `command -v codex` 返回的绝对路径。</p></article><article class="doc-card"><h3>目录权限</h3><p>确保运行 Gateway 的用户可以读取允许目录，并对需要 Codex 修改的工作区拥有写入权限。</p></article></div>
+            </section>
+
+            <section class="doc-section reveal" id="service">
+              <div class="doc-section__heading"><p class="eyebrow">04 / Service</p><h2>安装当前用户 systemd 服务。</h2><p>Gateway 使用 user-level systemd，保持当前用户的 Codex 登录态与文件权限。</p></div>
+              <div class="command-block"><button class="copy-button" type="button" data-copy>复制</button><pre><code>rcodex-gateway service install
+rcodex-gateway service start
+rcodex-gateway service status</code></pre></div>
+              <h3>常用服务命令</h3>
+              <div class="command-block"><button class="copy-button" type="button" data-copy>复制</button><pre><code>rcodex-gateway service restart
+rcodex-gateway service stop
+rcodex-gateway service uninstall</code></pre></div>
+              <div class="callout"><strong>退出登录后继续运行</strong><p>持续在线的个人服务器可以执行 `sudo loginctl enable-linger "$USER"`，让用户服务在未登录时也能启动。只在确实需要常驻时开启。</p></div>
+            </section>
+
+            <section class="doc-section reveal" id="connect">
+              <div class="doc-section__heading"><p class="eyebrow">05 / Connect</p><h2>让手机访问 Gateway。</h2></div>
+              <div class="doc-steps">
+                <article class="doc-step"><span class="doc-step__number">1</span><div class="doc-step__body"><h3>查看主机地址</h3><div class="command-block"><button class="copy-button" type="button" data-copy>复制</button><pre><code>hostname -I</code></pre></div><p>局域网使用时选择手机能够访问的地址。</p></div></article>
+                <article class="doc-step"><span class="doc-step__number">2</span><div class="doc-step__body"><h3>确认本机服务</h3><div class="command-block"><button class="copy-button" type="button" data-copy>复制</button><pre><code>curl http://127.0.0.1:8787/health</code></pre></div></div></article>
+                <article class="doc-step"><span class="doc-step__number">3</span><div class="doc-step__body"><h3>必要时放行端口</h3><p>使用 UFW 的系统可以放行 TCP 8787；其他系统按实际防火墙配置。</p><div class="command-block"><button class="copy-button" type="button" data-copy>复制</button><pre><code>sudo ufw allow 8787/tcp</code></pre></div></div></article>
+                <article class="doc-step"><span class="doc-step__number">4</span><div class="doc-step__body"><h3>在 App 登录</h3><p>使用 Gateway Console 二维码，或手动填写地址。</p><code class="inline-code">http://Linux主机IP:8787</code></div></article>
+              </div>
+              <div class="callout callout--warning"><strong>公网访问</strong><p>不要把无 TLS 的 8787 端口直接暴露到公网。需要远程访问时，请配置可信反向代理、HTTPS 和明确的访问控制。</p></div>
+            </section>
+
+            <section class="doc-section reveal" id="faq">
+              <div class="doc-section__heading"><p class="eyebrow">06 / Troubleshooting</p><h2>Linux 常见问题。</h2></div>
+              <div class="faq-list">
+                <article class="faq-item"><h3>SSH 断开后 Gateway 停止</h3><p>确认已经安装并启动 user-level systemd 服务。无人登录时仍需运行的服务器，再检查 linger 是否开启。</p></article>
+                <article class="faq-item"><h3>终端能找到 Codex，服务找不到</h3><p>把 `CODEX_COMMAND` 改为 Codex 的绝对路径，然后执行 `rcodex-gateway service restart`。</p></article>
+                <article class="faq-item"><h3>App 能登录但项目目录不可用</h3><p>检查允许目录、Linux 文件权限和实际运行 Gateway 的系统用户。</p></article>
+                <article class="faq-item"><h3>系统提示 glibc 版本过低</h3><p>官方 Node.js 22 Linux 包要求 glibc 2.28 及以上。建议升级操作系统；也可以先自行准备能正常运行的 Node.js 22，再重新执行安装脚本。</p></article>
+                <article class="faq-item"><h3>systemd 用户服务不可用</h3><p>确认系统支持 user-level systemd，并请管理员启用当前用户的 user manager；无人登录也需运行时，再开启 linger。</p></article>
+                <article class="faq-item"><h3>如何升级</h3><p>执行 `rcodex-gateway service update`，命令会更新当前 npm 安装目录并刷新、重启和检查 systemd 用户服务。</p></article>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer"><div class="site-container"><div class="site-footer__grid"><div class="site-footer__brand"><a class="brand" href="../index.html"><img src="../assets/rcodex-logo-mark.svg" alt="" width="34" height="34" /><span>rCodex</span></a><p>Linux 上使用当前用户 systemd 服务保持 Gateway 常驻。</p></div><div><h2>产品</h2><div class="footer-links"><a href="../product.html">产品能力</a><a href="../index.html#workflow">工作方式</a><a href="../index.html#download">下载 App</a></div></div><div><h2>部署</h2><div class="footer-links"><a href="./index.html">部署总览</a><a href="./windows.html">Windows</a><a href="./macos.html">macOS</a><a href="./linux.html">Linux</a></div></div><div><h2>发布</h2><div class="footer-links"><a href="https://dl.rcodex.org/rcodex/releases/latest.html">App 更新说明</a><a href="https://dl.rcodex.org/rcodex/deploy.html">Gateway 升级说明</a></div></div></div><div class="site-footer__bottom"><span>rCodex Gateway for Linux</span><span>npm · user-level systemd · Node.js 22+</span></div></div></footer>
+  </body>
+</html>
